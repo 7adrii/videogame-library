@@ -28,5 +28,6 @@ public class Videojuego {
     public Genero? Genero {get; set;}
 
     public ICollection<Consola> Consola {get; set;} = new List<Consola>();
+    public ICollection<Personaje> Personajes { get; set; } = new List<Personaje>();
 
 }
