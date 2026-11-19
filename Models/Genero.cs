@@ -8,4 +8,6 @@ public class Genero {
     [Required(ErrorMessage = "El nombre es obligatorio.")]
     [MaxLength(50)]
     public string Nombre {get; set;}
+
+        public ICollection<Videojuego> Videojuego {get; set;} = new List<Videojuego>();
 }

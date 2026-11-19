@@ -12,4 +12,6 @@ public class Consola {
     [Required(ErrorMessage = "El fabricante es obligatorio.")]
     [MaxLength(50)]
     public string Fabricante {get; set;}
+
+        public ICollection<Videojuego> Videojuego {get; set;} = new List<Videojuego>();
 }

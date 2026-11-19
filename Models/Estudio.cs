@@ -14,4 +14,6 @@ public class Estudio {
     public string Pais {get; set;}
 
     public bool Independiente {get; set;}
+
+    public ICollection<Videojuego> Videojuego {get; set;} = new List<Videojuego>();
 }
