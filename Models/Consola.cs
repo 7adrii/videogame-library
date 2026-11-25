@@ -13,5 +13,5 @@ public class Consola {
     [MaxLength(50)]
     public string Fabricante {get; set;}
 
-        public ICollection<Videojuego> Videojuego {get; set;} = new List<Videojuego>();
+    public ICollection<Videojuego> Videojuego {get; set;} = new List<Videojuego>();
 }
