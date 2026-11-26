@@ -1,37 +1,38 @@
 drop database if exists videogames;
+go
 
 create database videogames;
-
+go
 use videogames;
-
+go
 -- Tabla de estudio
-create table if not exists estudios (
-    id int auto_increment primary key,
+create table estudios (
+    id int identity(1, 1) primary key,
     nombre varchar(100) not null,
     pais varchar(60) not null,
-    independiente boolean not null
+    independiente bit not null
 );
 
 -- Tabla de generos
-create table if not exists generos (
-    id int auto_increment primary key,
+create table generos (
+    id int identity(1, 1) primary key,
     nombre varchar(50) not null
 );
 
 -- Tabla de consolas
-create table if not exists consolas (
-    id int auto_increment primary key,
+create table consolas (
+    id int identity(1, 1) primary key,
     nombre varchar(50) not null,
     fabricante varchar(50) not null
 );
 
 -- Tabla de videojuegos
-create table if not exists videojuegos(
-    id int auto_increment primary key,
+create table videojuegos(
+    id int identity(1, 1) primary key,
     nombre varchar(150) not null,
     metacritic int not null,
     precio_salida decimal(5, 2) not null,
-    tiene_multijugador boolean not null,
+    tiene_multijugador bit not null,
     fecha_lanzamiento datetime not null,
 
     estudio_id int not null,
@@ -43,10 +44,10 @@ create table if not exists videojuegos(
 );
 
 -- Tabla personajes
-create table if not exists personajes (
-    id int auto_increment primary key,
+create table personajes (
+    id int identity(1, 1) primary key,
     nombre varchar(100) not null,
-    es_jugable boolean not null,
+    es_jugable bit not null,
     nivel_poder int not null,
 
     videojuego_id int not null,
@@ -55,7 +56,7 @@ create table if not exists personajes (
 );
 
 -- Tabla intermedia N:N entre consolas y videojuegos
-create table if not exists consola_videojuego (
+create table consola_videojuego (
     consola_id int not null,
     videojuego_id int not null,
 
@@ -68,9 +69,9 @@ create table if not exists consola_videojuego (
 
 -- Datos iniciales
 insert into estudios (nombre, pais, independiente) values
-('Riot Games', 'Estados Unidos', false),
-('Rockstar Games', 'Estados Unidos', false),
-('EA Sport', 'Canada', false);
+('Riot Games', 'Estados Unidos', 0),
+('Rockstar Games', 'Estados Unidos', 0),
+('EA Sport', 'Canada', 0);
 
 insert into generos (nombre) values
 ('Aventura'),
@@ -83,14 +84,14 @@ insert into consolas (nombre, fabricante) VALUES
 ('PC', 'Multiplataforma');
 
 insert into videojuegos (nombre, metacritic, precio_salida, tiene_multijugador, fecha_lanzamiento, estudio_id, genero_id) values
-('Valorant', 80, 0.00, true, '2020-06-02 00:00:00', 1, 2),
-('GTA VI', 98, 79.99, true, '2026-11-19 00:00:00', 2, 1),
-('EA Sport FC 26', 82, 69.99, true,'2025-09-26 00:00:00', 3, 3);
+('Valorant', 80, 0.00, 1, '2020-06-02 00:00:00', 1, 2),
+('GTA VI', 98, 79.99, 1, '2026-11-19 00:00:00', 2, 1),
+('EA Sport FC 26', 82, 69.99, 1,'2025-09-26 00:00:00', 3, 3);
 
 insert into personajes (nombre, es_jugable, nivel_poder, videojuego_id) values
-('Jett', true, 90, 1),
-('Lucia', true, 85, 2),
-('Jude Bellingham', true, 92, 3);
+('Jett', 1, 90, 1),
+('Lucia', 1, 85, 2),
+('Jude Bellingham', 1, 92, 3);
 
 insert into consola_videojuego (consola_id, videojuego_id) values
 (3, 1),
