@@ -1,6 +1,6 @@
 using Models;
 
-namespace Repositories;
+namespace Repository;
 
 public interface IEstudioRepository {
     Task<List<Estudio>> GetAllAsync();

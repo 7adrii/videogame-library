@@ -1,7 +1,7 @@
 using Microsoft.Data.SqlClient;
 using Models;
 
-namespace Repositories;
+namespace Repository;
 
 
 public class EstudioRepository : IEstudioRepository {
