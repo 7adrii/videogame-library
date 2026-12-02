@@ -11,4 +11,4 @@ WORKDIR /app
 COPY --from=build /app . 
 
 EXPOSE 8080
-ENTRYPOINT ["dotnet", "videogames-library.dll"]
+ENTRYPOINT ["dotnet", "videogame-library.dll"]
