@@ -46,6 +46,8 @@ public class EstudioController : ControllerBase {
         existingEstudio.Pais = updateEstudio.Pais;
         existingEstudio.Independiente = updateEstudio.Independiente;
 
+        await _estudioService.UpdateAsync(existingEstudio);
+
         return NoContent();
     }
 
