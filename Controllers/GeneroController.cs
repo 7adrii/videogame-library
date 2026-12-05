@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Models;
 using Service;
+using DTOs;
 
 namespace Controllers;
 
@@ -29,13 +30,16 @@ public class GeneroController : ControllerBase {
     }
 
     [HttpPost]
-    public async Task<ActionResult<Genero>> CreateGenero(Genero genero) {
+    public async Task<ActionResult<Genero>> CreateGenero(GeneroDTO generoDto) {
+        var genero = new Genero {
+            Nombre = generoDto.Nombre
+        };
         await _generoService.AddAsync(genero);
         return CreatedAtAction(nameof(GetGenero), new { id = genero.Id }, genero);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateGenero(int id, Genero updateGenero) {
+    public async Task<IActionResult> UpdateGenero(int id, GeneroDTO updateGenero) {
         var existingGenero = await _generoService.GetByIdAsync(id);
         if(existingGenero == null) {
             return NotFound();
