@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Models;
 using Service;
+using DTOs;
 
 namespace Controllers;
 
@@ -29,13 +30,17 @@ public class ConsolaController : ControllerBase {
     }
 
     [HttpPost]
-    public async Task<ActionResult<Consola>> CreateConsola(Consola consola) {
+    public async Task<ActionResult<Consola>> CreateConsola(ConsolaDTO consolaDto) {
+        var consola = new Consola {
+            Nombre = consolaDto.Nombre,
+            Fabricante = consolaDto.Fabricante
+        };
         await _consolaService.AddAsync(consola);
         return CreatedAtAction(nameof(GetConsola), new { id = consola.Id }, consola);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateConsola(int id, Consola updatedConsola) {
+    public async Task<IActionResult> UpdateConsola(int id, ConsolaDTO updatedConsola) {
         var existingConsola = await _consolaService.GetByIdAsync(id);
         if(existingConsola == null) {
             return NotFound();

@@ -1,3 +1,4 @@
+using DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Models;
 using Service;
@@ -30,13 +31,19 @@ public class EstudioController : ControllerBase {
     }
 
     [HttpPost]
-    public async Task<ActionResult<Estudio>> CreateEstudio(Estudio estudio) {
+    public async Task<ActionResult<Estudio>> CreateEstudio(EstudioDTO estudioDto) {
+        var estudio = new Estudio {
+            Nombre = estudioDto.Nombre,
+            Pais = estudioDto.Pais,
+            Independiente = estudioDto.Independiente
+        };
+
         await _estudioService.AddAsync(estudio);
         return CreatedAtAction(nameof(GetEstudio), new { id = estudio.Id }, estudio);
     }
 
     [HttpPut("{id}")]
-    public async Task<IActionResult> UpdateEstudio(int id, Estudio updateEstudio) {
+    public async Task<IActionResult> UpdateEstudio(int id, EstudioDTO updateEstudio) {
         var existingEstudio = await _estudioService.GetByIdAsync(id);
         if(existingEstudio == null) {
             return NotFound();
