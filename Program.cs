@@ -1,6 +1,18 @@
+using Repository;
+using Service;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.AddScoped<IEstudioRepository, EstudioRepository>();
+builder.Services.AddScoped<IEstudioService, EstudioService>();
+
+builder.Services.AddScoped<IGeneroRepository, GeneroRepository>();
+builder.Services.AddScoped<IGeneroService, GeneroService>();
+
+builder.Services.AddScoped<IConsolaRepository, ConsolaRepository>();
+builder.Services.AddScoped<IConsolaService, ConsolaService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
