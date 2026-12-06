@@ -53,4 +53,52 @@ public class VideojuegoService : IVideojuegoService {
 
         await _videojuegoRepository.DeleteAsync(id);
     }
+
+    // Filtros
+
+    public async Task<List<Videojuego>> BuscarAsync(string? nombre, int? metacriticMin, string? sortBy, string? order) {
+        var lista = await _videojuegoRepository.GetAllAsync();
+
+        if(!string.IsNullOrWhiteSpace(nombre)) {
+            lista = lista.Where(videojuego => videojuego.Nombre.Contains(nombre, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        if(metacriticMin.HasValue) {
+            lista = lista.Where(videojuego => videojuego.Metacritic >= metacriticMin.Value).ToList();
+        }
+
+        if(sortBy == "metacritic") {
+            if(order == "desc") {
+                lista = lista.OrderByDescending(videojuego => videojuego.Metacritic).ToList();
+            } else {
+                lista = lista.OrderBy(videojuego => videojuego.Metacritic).ToList();
+            }
+        } else if (sortBy == "precio") {
+            if(order == "desc") {
+                lista = lista.OrderByDescending(videojuego => videojuego.PrecioSalida).ToList();
+            } else {
+                lista = lista.OrderBy(videojuego => videojuego.PrecioSalida).ToList();
+            }
+        }
+
+        return lista;
+    }
+
+    public async Task<List<Videojuego>> GetByEstudioAsync(int estudioId) {
+        if(estudioId <= 0) {
+            throw new ArgumentException("El ID del estudio debe ser mayor que 0");
+        }
+
+        var lista = await _videojuegoRepository.GetAllAsync();
+        return lista.Where(videojuego => videojuego.EstudioId == estudioId).ToList();
+    }
+
+    public async Task<List<Videojuego>> GetByGeneroAsync(int generoId) {
+        if(generoId <= 0) {
+            throw new ArgumentException("El ID del genero debe ser mayor que 0");
+        }
+
+        var lista = await _videojuegoRepository.GetAllAsync();
+        return lista.Where(videojuego => videojuego.GeneroId == generoId).ToList();
+    }
 }
