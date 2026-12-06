@@ -17,6 +17,9 @@ builder.Services.AddScoped<IConsolaService, ConsolaService>();
 builder.Services.AddScoped<IVideojuegoRepository, VideojuegoRepository>();
 builder.Services.AddScoped<IVideojuegoService, VideojuegoService>();
 
+builder.Services.AddScoped<IPersonajeRepository, PersonajeRepository>();
+builder.Services.AddScoped<IPersonajeService, PersonajeService>();
+
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
