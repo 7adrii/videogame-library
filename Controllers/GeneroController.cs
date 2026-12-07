@@ -16,48 +16,78 @@ public class GeneroController : ControllerBase {
 
     [HttpGet]
     public async Task<ActionResult<List<Genero>>> GetGeneros() {
-        return Ok(await _generoService.GetAllAsync());
+        try {
+            return Ok(await _generoService.GetAllAsync());
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }     
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<Genero>> GetGenero(int id) {
-        var genero = await _generoService.GetByIdAsync(id);
-        if(genero == null) {
-            return NotFound();
-        }
+        try {
+            var genero = await _generoService.GetByIdAsync(id);
+            if(genero == null) {
+                return NotFound();
+            }
 
-        return Ok(genero);
+            return Ok(genero);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPost]
     public async Task<ActionResult<Genero>> CreateGenero(GeneroDTO generoDto) {
-        var genero = new Genero {
-            Nombre = generoDto.Nombre
-        };
-        await _generoService.AddAsync(genero);
-        return CreatedAtAction(nameof(GetGenero), new { id = genero.Id }, genero);
+        try {
+            var genero = new Genero {
+                Nombre = generoDto.Nombre
+            };
+
+            await _generoService.AddAsync(genero);
+            return CreatedAtAction(nameof(GetGenero), new { id = genero.Id }, genero);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateGenero(int id, GeneroDTO updateGenero) {
-        var existingGenero = await _generoService.GetByIdAsync(id);
-        if(existingGenero == null) {
-            return NotFound();
-        }
+        try {
+            var existingGenero = await _generoService.GetByIdAsync(id);
+            if(existingGenero == null) {
+                return NotFound();
+            }
 
-        existingGenero.Nombre = updateGenero.Nombre;
-        await _generoService.UpdateAsync(existingGenero);
-        return NoContent();
+            existingGenero.Nombre = updateGenero.Nombre;
+            await _generoService.UpdateAsync(existingGenero);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteGenero(int id) {
-        var genero = await _generoService.GetByIdAsync(id);
-        if(genero == null) {
-            return NotFound();
-        }
+        try {
+            var genero = await _generoService.GetByIdAsync(id);
+            if(genero == null) {
+                return NotFound();
+            }
 
-        await _generoService.DeleteAsync(id);
-        return NoContent();
+            await _generoService.DeleteAsync(id);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
+        
     }
 }
