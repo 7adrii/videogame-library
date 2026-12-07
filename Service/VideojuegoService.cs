@@ -101,4 +101,24 @@ public class VideojuegoService : IVideojuegoService {
         var lista = await _videojuegoRepository.GetAllAsync();
         return lista.Where(videojuego => videojuego.GeneroId == generoId).ToList();
     }
+
+    // Estadisticas
+
+    public async Task<double> GetMediaMetacriticAsync() {
+        var lista = await _videojuegoRepository.GetAllAsync();
+        if(lista.Count == 0) {
+            return 0;
+        }
+
+        return lista.Average(videojuego => videojuego.Metacritic);
+    }
+
+    public async Task<decimal> GetPrecioMaximoAsync() {
+        var lista = await _videojuegoRepository.GetAllAsync();
+        if(lista.Count == 0) {
+            return 0;
+        }
+
+        return lista.Max(videojuego => videojuego.PrecioSalida);
+    }
 }

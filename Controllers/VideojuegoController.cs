@@ -75,7 +75,8 @@ public class VideojuegoController : ControllerBase {
         return NoContent();
     }
 
-    // Get
+    // Filtros
+
     [HttpGet("buscar")]
     public async Task<ActionResult<List<Videojuego>>> Buscar(string? nombre, int? metacriticMin, string? sortBy, string? order) {
         return Ok(await _videojuegoService.BuscarAsync(nombre, metacriticMin, sortBy, order));
@@ -91,5 +92,15 @@ public class VideojuegoController : ControllerBase {
         return Ok(await _videojuegoService.GetByGeneroAsync(generoId));
     }
 
+    // Estadisticas
 
+    [HttpGet("estadisticas/media-metacritic")]
+    public async Task<ActionResult<double>> GetMediaMetacritic() {
+        return Ok(await _videojuegoService.GetMediaMetacriticAsync());
+    }
+
+    [HttpGet("estadisticas/precio-maximo")]
+    public async Task<ActionResult<decimal>> GetPrecioMaximo() {
+        return Ok(await _videojuegoService.GetPrecioMaximoAsync());
+    }
 }
