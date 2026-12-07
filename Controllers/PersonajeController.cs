@@ -16,56 +16,84 @@ public class PersonajeController : ControllerBase {
 
     [HttpGet]
     public async Task<ActionResult<List<Personaje>>> GetPersonajes() {
-        return Ok(await _personajeService.GetAllAsync());
+        try {
+            return Ok(await _personajeService.GetAllAsync());
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<Personaje>> GetPersonaje(int id) {
-        var personaje = await _personajeService.GetByIdAsync(id);
-        if(personaje == null) {
-            return NotFound();
-        }
+        try {
+            var personaje = await _personajeService.GetByIdAsync(id);
+            if(personaje == null) {
+                return NotFound();
+            }
 
-        return Ok(personaje);
+            return Ok(personaje);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPost]
     public async Task<ActionResult<Personaje>> CreatePersonaje(PersonajeDTO personajeDto) {
-        var personaje = new Personaje {
-            Nombre = personajeDto.Nombre,
-            EsJugable = personajeDto.EsJugable,
-            NivelPoder = personajeDto.NivelPoder,
-            VideojuegoId = personajeDto.VideojuegoId
-        };
+        try {
+            var personaje = new Personaje {
+                Nombre = personajeDto.Nombre,
+                EsJugable = personajeDto.EsJugable,
+                NivelPoder = personajeDto.NivelPoder,
+                VideojuegoId = personajeDto.VideojuegoId
+            };
 
-        await _personajeService.AddAsync(personaje);
-        return CreatedAtAction(nameof(GetPersonaje), new { id = personaje.Id }, personaje);
+            await _personajeService.AddAsync(personaje);
+            return CreatedAtAction(nameof(GetPersonaje), new { id = personaje.Id }, personaje);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdatePersonaje(int id, PersonajeDTO updatePersonaje) {
-        var existingPersonaje = await _personajeService.GetByIdAsync(id);
-        if (existingPersonaje == null) {
-            return NotFound();
+        try {
+            var existingPersonaje = await _personajeService.GetByIdAsync(id);
+            if (existingPersonaje == null) {
+                return NotFound();
+            }
+
+            existingPersonaje.Nombre = updatePersonaje.Nombre;
+            existingPersonaje.EsJugable = updatePersonaje.EsJugable;
+            existingPersonaje.NivelPoder = updatePersonaje.NivelPoder;
+            existingPersonaje.VideojuegoId = updatePersonaje.VideojuegoId;
+
+            await _personajeService.UpdateAsync(existingPersonaje);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
         }
-
-        existingPersonaje.Nombre = updatePersonaje.Nombre;
-        existingPersonaje.EsJugable = updatePersonaje.EsJugable;
-        existingPersonaje.NivelPoder = updatePersonaje.NivelPoder;
-        existingPersonaje.VideojuegoId = updatePersonaje.VideojuegoId;
-
-        await _personajeService.UpdateAsync(existingPersonaje);
-        return NoContent();
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeletePersonaje(int id) {
-        var personaje = await _personajeService.GetByIdAsync(id);
-        if(personaje == null) {
-            return NotFound();
-        }
+        try {
+            var personaje = await _personajeService.GetByIdAsync(id);
+            if(personaje == null) {
+                return NotFound();
+            }
 
-        await _personajeService.DeleteAsync(id);
-        return NoContent();
+            await _personajeService.DeleteAsync(id);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 }
