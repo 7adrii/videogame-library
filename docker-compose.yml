@@ -5,7 +5,7 @@ services:
       # Host : Contenedor 2009 de la cuenta de sv y el 1433 del sql server
       - "2009:1433"
     environment:
-      - ACCEPT_EULA=y
+      - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=A123456b!
       - MSSQL_PID=Express
     volumes: 
@@ -32,6 +32,15 @@ services:
     networks:
       - red_videogames
     restart: unless-stopped
+  
+  cliente:
+    build: ./client
+    ports:
+      - "8085:80"
+    depends_on:
+      - api
+    networks:
+      - red_videogames
   
 volumes: 
   db_data:
