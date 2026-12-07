@@ -16,51 +16,80 @@ public class ConsolaController : ControllerBase {
 
     [HttpGet]
     public async Task<ActionResult<List<Consola>>> GetConsolas() {
-        return Ok(await _consolaService.GetAllAsync());
+        try {
+            return Ok(await _consolaService.GetAllAsync());
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }   
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<Consola>> GetConsola(int id) {
-        var consola = await _consolaService.GetByIdAsync(id);
-        if(consola == null) {
-            return NotFound();
-        }
+        try {
+            var consola = await _consolaService.GetByIdAsync(id);
+            if(consola == null) {
+                return NotFound();
+            }
 
-        return Ok(consola);
+            return Ok(consola);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPost]
     public async Task<ActionResult<Consola>> CreateConsola(ConsolaDTO consolaDto) {
-        var consola = new Consola {
-            Nombre = consolaDto.Nombre,
-            Fabricante = consolaDto.Fabricante
-        };
-        await _consolaService.AddAsync(consola);
-        return CreatedAtAction(nameof(GetConsola), new { id = consola.Id }, consola);
+        try {
+            var consola = new Consola {
+                Nombre = consolaDto.Nombre,
+                Fabricante = consolaDto.Fabricante
+            };
+
+            await _consolaService.AddAsync(consola);
+            return CreatedAtAction(nameof(GetConsola), new { id = consola.Id }, consola);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }        
     }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateConsola(int id, ConsolaDTO updatedConsola) {
-        var existingConsola = await _consolaService.GetByIdAsync(id);
-        if(existingConsola == null) {
-            return NotFound();
+        try {
+            var existingConsola = await _consolaService.GetByIdAsync(id);
+            if(existingConsola == null) {
+                return NotFound();
+            }
+
+            existingConsola.Nombre = updatedConsola.Nombre;
+            existingConsola.Fabricante = updatedConsola.Fabricante;
+
+            await _consolaService.UpdateAsync(existingConsola);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
         }
-
-        existingConsola.Nombre = updatedConsola.Nombre;
-        existingConsola.Fabricante = updatedConsola.Fabricante;
-
-        await _consolaService.UpdateAsync(existingConsola);
-        return NoContent();
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteConsola(int id) {
-        var consola = await _consolaService.GetByIdAsync(id);
-        if (consola == null) {
-            return NotFound();
-        }
+        try {
+            var consola = await _consolaService.GetByIdAsync(id);
+            if (consola == null) {
+                return NotFound();
+            }
 
-        await _consolaService.DeleteAsync(id);
-        return NoContent();
+            await _consolaService.DeleteAsync(id);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
     }
 }
