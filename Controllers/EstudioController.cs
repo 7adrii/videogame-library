@@ -17,55 +17,86 @@ public class EstudioController : ControllerBase {
 
     [HttpGet]
     public async Task<ActionResult<List<Estudio>>> GetEstudios() {
-        var estudios = await _estudioService.GetAllAsync();
-        return Ok(estudios);
+        try {
+            var estudios = await _estudioService.GetAllAsync();
+            return Ok(estudios);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
+        
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<Estudio>> GetEstudio(int id) {
-        var estudio = await _estudioService.GetByIdAsync(id);
-        if(estudio == null) {
-            return NotFound();
+        try {
+            var estudio = await _estudioService.GetByIdAsync(id);
+            if(estudio == null) {
+                return NotFound();
+            }
+            return Ok(estudio);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
         }
-        return Ok(estudio);
     }
 
     [HttpPost]
     public async Task<ActionResult<Estudio>> CreateEstudio(EstudioDTO estudioDto) {
-        var estudio = new Estudio {
-            Nombre = estudioDto.Nombre,
-            Pais = estudioDto.Pais,
-            Independiente = estudioDto.Independiente
-        };
+        try {
+            var estudio = new Estudio {
+                Nombre = estudioDto.Nombre,
+                Pais = estudioDto.Pais,
+                Independiente = estudioDto.Independiente
+            };
 
-        await _estudioService.AddAsync(estudio);
-        return CreatedAtAction(nameof(GetEstudio), new { id = estudio.Id }, estudio);
+            await _estudioService.AddAsync(estudio);
+            return CreatedAtAction(nameof(GetEstudio), new { id = estudio.Id }, estudio);
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
+        
     }
 
     [HttpPut("{id}")]
     public async Task<IActionResult> UpdateEstudio(int id, EstudioDTO updateEstudio) {
-        var existingEstudio = await _estudioService.GetByIdAsync(id);
-        if(existingEstudio == null) {
-            return NotFound();
+        try {
+            var existingEstudio = await _estudioService.GetByIdAsync(id);
+            if(existingEstudio == null) {
+                return NotFound();
+            }
+
+            existingEstudio.Nombre = updateEstudio.Nombre;
+            existingEstudio.Pais = updateEstudio.Pais;
+            existingEstudio.Independiente = updateEstudio.Independiente;
+
+            await _estudioService.UpdateAsync(existingEstudio);
+
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
         }
-
-        existingEstudio.Nombre = updateEstudio.Nombre;
-        existingEstudio.Pais = updateEstudio.Pais;
-        existingEstudio.Independiente = updateEstudio.Independiente;
-
-        await _estudioService.UpdateAsync(existingEstudio);
-
-        return NoContent();
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteEstudio(int id) {
-        var estudio = await _estudioService.GetByIdAsync(id);
-        if(estudio == null) {
-            return NotFound();
-        }
+        try {
+            var estudio = await _estudioService.GetByIdAsync(id);
+            if(estudio == null) {
+                return NotFound();
+            }
 
-        await _estudioService.DeleteAsync(id);
-        return NoContent();
+            await _estudioService.DeleteAsync(id);
+            return NoContent();
+        } catch (ArgumentException ex) {
+            return BadRequest(ex.Message);
+        } catch (Exception ex) {
+            return StatusCode(500, ex.Message);
+        }
+        
     }
 }
