@@ -14,4 +14,9 @@ public interface IVideojuegoService {
     Task<List<Videojuego>> BuscarAsync(string? nombre, int? metacriticMin, string? sortBy, string? order);
     Task<List<Videojuego>> GetByEstudioAsync(int estudioId);
     Task<List<Videojuego>> GetByGeneroAsync(int generoId);
+
+    // Estadisticas.
+
+    Task<double> GetMediaMetacriticAsync();
+    Task<decimal> GetPrecioMaximoAsync();
 }
