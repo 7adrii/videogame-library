@@ -96,7 +96,7 @@ public class VideojuegoController : ControllerBase {
 
     [HttpGet("estadisticas/media-metacritic")]
     public async Task<ActionResult<double>> GetMediaMetacritic() {
-        return Ok(await _videojuegoService.GetPrecioMaximoAsync());
+        return Ok(await _videojuegoService.GetMediaMetacriticAsync());
     }
 
     [HttpGet("estadisticas/precio-maximo")]
