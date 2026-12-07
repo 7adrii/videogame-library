@@ -74,4 +74,22 @@ public class VideojuegoController : ControllerBase {
         await _videojuegoService.DeleteAsync(id);
         return NoContent();
     }
+
+    // Get
+    [HttpGet("buscar")]
+    public async Task<ActionResult<List<Videojuego>>> Buscar(string? nombre, int? metacriticMin, string? sortBy, string? order) {
+        return Ok(await _videojuegoService.BuscarAsync(nombre, metacriticMin, sortBy, order));
+    }
+
+    [HttpGet("estudio/{estudioId}")]
+    public async Task<ActionResult<List<Videojuego>>> GetByEstudio(int estudioId) {
+        return Ok(await _videojuegoService.GetByEstudioAsync(estudioId));
+    }
+
+    [HttpGet("genero/{generoId}")]
+    public async Task<ActionResult<List<Videojuego>>> GetByGenero(int generoId) {
+        return Ok(await _videojuegoService.GetByGeneroAsync(generoId));
+    }
+
+
 }
