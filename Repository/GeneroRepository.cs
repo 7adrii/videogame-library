@@ -15,7 +15,7 @@ public class GeneroRepository : IGeneroRepository {
 
         using (var connection = new SqlConnection(_connectionString)) {
             await connection.OpenAsync();
-            string query = "select id, nombre from genero";
+            string query = "select id, nombre from generos";
             using (var command = new SqlCommand(query, connection))
             using (var reader = await command.ExecuteReaderAsync()) {
                 while(await reader.ReadAsync()) {
