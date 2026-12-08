@@ -16,9 +16,8 @@ services:
     restart: unless-stopped
   
   api: 
-    # Al principio se compila con el build: .           Cuando se suba al docker hub se pone el usuario
+    # Cuando se suba al docker hub se pone el usuario
     image: 7adrii/videogame-library:1.0
-    build: .
     ports:
       # Host : Contenedor 9002 de la cuenta de sv y el 8080 de .NET 8
       - "9002:8080"
