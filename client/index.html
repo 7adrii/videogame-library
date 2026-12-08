@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Videogame Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; background: #f4f4f9; }
+        h1 { color: #222; }
+        .card { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        input, button { padding: 8px; margin: 4px; }
+        button { background: #0078d4; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #005a9e; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #0078d4; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Videogame Library - Cliente Web</h1>
+
+    <div class="card">
+        <h3>Estadísticas</h3>
+        <button onclick="cargarEstadisticas()">Actualizar estadísticas</button>
+        <p id="stats">Pulsa el botón para ver las estadísticas...</p>
+    </div>
+
+    <div class="card">
+        <h3>Buscar Videojuegos</h3>
+        <input type="text" id="buscarNombre" placeholder="Nombre (ej. GTA)">
+        <input type="number" id="buscarMeta" placeholder="Metacritic mínimo">
+        <button onclick="buscarVideojuegos()">Buscar</button>
+        <button onclick="cargarVideojuegos()">Ver todos</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Metacritic</th>
+                    <th>Precio</th>
+                    <th>Multijugador</th>
+                </tr>
+            </thead>
+            <tbody id="tablaVideojuegos"></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>Añadir Videojuego</h3>
+        <input type="text" id="nuevoNombre" placeholder="Nombre">
+        <input type="number" id="nuevoMeta" placeholder="Metacritic (0-100)">
+        <input type="number" step="0.01" id="nuevoPrecio" placeholder="Precio">
+        <input type="number" id="nuevoEstudio" placeholder="EstudioId (ej. 1)">
+        <input type="number" id="nuevoGenero" placeholder="GeneroId (ej. 1)">
+        <label><input type="checkbox" id="nuevoMulti"> Multijugador</label>
+        <button onclick="crearVideojuego()">Crear</button>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:9002/api/Videojuego";
+
+        async function cargarVideojuegos() {
+            const res = await fetch(API_URL);
+            const datos = await res.json();
+            pintarTabla(datos);
+        }
+
+        async function buscarVideojuegos() {
+            const nombre = document.getElementById("buscarNombre").value;
+            const meta = document.getElementById("buscarMeta").value;
+            const res = await fetch(`${API_URL}/buscar?nombre=${nombre}&metacriticMin=${meta}`);
+            const datos = await res.json();
+            pintarTabla(datos);
+        }
+
+        function pintarTabla(datos) {
+            const tbody = document.getElementById("tablaVideojuegos");
+            tbody.innerHTML = "";
+            datos.forEach(v => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${v.id}</td>
+                        <td>${v.nombre}</td>
+                        <td>${v.metacritic}</td>
+                        <td>${v.precioSalida} €</td>
+                        <td>${v.tieneMultijugador ? "Sí" : "No"}</td>
+                    </tr>`;
+            });
+        }
+
+        async function cargarEstadisticas() {
+            const resMedia = await fetch(`${API_URL}/estadisticas/media-metacritic`);
+            const resMax = await fetch(`${API_URL}/estadisticas/precio-maximo`);
+            const media = await resMedia.json();
+            const max = await resMax.json();
+            document.getElementById("stats").innerText = `Media Metacritic: ${media.toFixed(2)} | Precio máximo: ${max} €`;
+        }
+
+        async function crearVideojuego() {
+            const nuevo = {
+                nombre: document.getElementById("nuevoNombre").value,
+                metacritic: parseInt(document.getElementById("nuevoMeta").value),
+                precioSalida: parseFloat(document.getElementById("nuevoPrecio").value),
+                tieneMultijugador: document.getElementById("nuevoMulti").checked,
+                fechaLanzamiento: new Date().toISOString(),
+                estudioId: parseInt(document.getElementById("nuevoEstudio").value),
+                generoId: parseInt(document.getElementById("nuevoGenero").value)
+            };
+
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(nuevo)
+            });
+
+            if (res.ok) {
+                alert("Videojuego creado!");
+                cargarVideojuegos();
+            } else {
+                alert("Error al crear el videojuego");
+            }
+        }
+
+        cargarVideojuegos();
+    </script>
+</body>
+</html>
