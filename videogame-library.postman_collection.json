@@ -1,0 +1,779 @@
+{
+  "info": {
+    "_postman_id": "065380d7-0b9b-4306-a9e0-3dc5238ffe82",
+    "name": "Videogame-Library",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49087920",
+    "_collection_link": "https://go.postman.co/collection/49087920-065380d7-0b9b-4306-a9e0-3dc5238ffe82?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Estudio",
+      "item": [
+        {
+          "name": "estudio/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Estudio",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Estudio"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "estudio/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Estudio/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Estudio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "estudio/",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Nintendo EPD\",\r\n  \"pais\": \"Japon\",\r\n  \"independiente\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Estudio",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Estudio"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "estudio/:id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Riot Games\",\r\n  \"pais\": \"Estados Unidos\",\r\n  \"independiente\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Estudio/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Estudio",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "estudio/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Estudio/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Estudio",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Genero",
+      "item": [
+        {
+          "name": "genero/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Genero",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Genero"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genero/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Genero/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Genero",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genero/",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"RPG\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Genero",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Genero"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genero/:id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Aventura\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Genero/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Genero",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genero/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Genero/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Genero",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Consola",
+      "item": [
+        {
+          "name": "consola",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Consola",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Consola"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "consola/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Consola/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Consola",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "consola",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Xbox Series X\",\r\n  \"fabricante\": \"Microsoft\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Consola",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Consola"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "consola/:id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Nintendo Switch\",\r\n  \"fabricante\": \"Nintendo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Consola/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Consola",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "consola/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Consola/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Consola",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Videojuego",
+      "item": [
+        {
+          "name": "Filtros y ordenacion",
+          "item": [
+            {
+              "name": "buscar",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9002/api/Videojuego/buscar?metacriticMin=80&sortBy=metacritic&order=desc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9002",
+                  "path": [
+                    "api",
+                    "Videojuego",
+                    "buscar"
+                  ],
+                  "query": [
+                    {
+                      "key": "metacriticMin",
+                      "value": "80"
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "metacritic"
+                    },
+                    {
+                      "key": "order",
+                      "value": "desc"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Relaciones",
+          "item": [
+            {
+              "name": "videojuego/estudio/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9002/api/Videojuego/estudio/1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9002",
+                  "path": [
+                    "api",
+                    "Videojuego",
+                    "estudio",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "videojuego/genero/:id",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9002/api/Videojuego/genero/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9002",
+                  "path": [
+                    "api",
+                    "Videojuego",
+                    "genero",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Estadisticas",
+          "item": [
+            {
+              "name": "videojuego/estadisticas/media-metacritic",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9002/api/Videojuego/estadisticas/media-metacritic",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9002",
+                  "path": [
+                    "api",
+                    "Videojuego",
+                    "estadisticas",
+                    "media-metacritic"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "videojuego/estadisticas/precio-maximo",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:9002/api/Videojuego/estadisticas/precio-maximo",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "9002",
+                  "path": [
+                    "api",
+                    "Videojuego",
+                    "estadisticas",
+                    "precio-maximo"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "videojuego",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Videojuego",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Videojuego"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "videojuego/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Videojuego/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Videojuego",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "videojuego",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Elden Ring\",\r\n  \"metacritic\": 96,\r\n  \"precioSalida\": 59.99,\r\n  \"tieneMultijugador\": true,\r\n  \"fechaLanzamiento\": \"2022-02-25T00:00:00\",\r\n  \"estudioId\": 1,\r\n  \"generoId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Videojuego",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Videojuego"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "videojuego/:id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Valorant\",\r\n  \"metacritic\": 80,\r\n  \"precioSalida\": 0.00,\r\n  \"tieneMultijugador\": true,\r\n  \"fechaLanzamiento\": \"2020-06-02T00:00:00\",\r\n  \"estudioId\": 1,\r\n  \"generoId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Videojuego/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Videojuego",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "videojuego/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Videojuego/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Videojuego",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Personaje",
+      "item": [
+        {
+          "name": "personaje/",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Personaje",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Personaje"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "personaje/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Personaje/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Personaje",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "personaje/",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Kratos\",\r\n  \"esJugable\": true,\r\n  \"nivelPoder\": 99,\r\n  \"videojuegoId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Personaje",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Personaje"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "personaje/:id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nombre\": \"Jett\",\r\n  \"esJugable\": true,\r\n  \"nivelPoder\": 90,\r\n  \"videojuegoId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9002/api/Personaje/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Personaje",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "personaje/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9002/api/Personaje/4",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9002",
+              "path": [
+                "api",
+                "Personaje",
+                "4"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
